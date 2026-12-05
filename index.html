@@ -2,22 +2,23 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>甘八茶線上點餐</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>甘八茶點餐測試版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday product mock-up for a class report: calm, warm, exact
    IDEA the paper menu (cream card, dark-brown zone bands, caramel dots) turned into a phone ordering app
-   PICTURE the working phone app itself, centred, with the flow list beside it
+   PICTURE the working app itself, full screen on a phone, a centred column on a laptop
    COLOUR paper #f5f3f0, brown #3b2a20, caramel scale A–D from the menu, orange #e65e00 only for warnings
    TYPE LXGW WenKai TC for names and headings (matches the menu lettering) + Noto Sans TC for text
-   LAYOUT laptop: flow list | phone | design notes; 720px: chips, phone, notes; phone: app full width */
+   LAYOUT tester build: only the app; full height, safe-area padding, no report panels */
 :root{color-scheme:light dark;--bg:light-dark(#ebe5dd,#1c1510);--ink:light-dark(#2a1c13,#f0e8de);--mut:light-dark(#6f6259,#b9ab9e);--pane:light-dark(#f8f5f1,#271e17);--rule:light-dark(#d9d1c7,#3d3027);--A:#f2e7d5;--B:#d1b89a;--C:#a67c52;--D:#7b5e4a;--brown:#3b2a20;--or:#e65e00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;height:100%}
+:root,:root[data-theme=dark]{color-scheme:light}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.wk{font-family:"LXGW WenKai TC","Noto Serif TC",serif;font-weight:700;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit}
@@ -28,60 +29,10 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 
-<style>
-.top{background:var(--brown);color:#f5efe6;padding-block:22px}
-.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
-.top h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0}
-.top p{margin:6px 0 0;color:#d9cbbb;font-size:15px}
-.legend{display:flex;flex-wrap:wrap;gap:6px}
-.legend span{display:flex;align-items:center;gap:6px;background:#4a3529;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;white-space:nowrap}
-.legend i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}
-</style>
-<header class="band top">
-  <div class="in">
-    <div>
-      <h1>線上點餐流程原型</h1>
-      <p>色系依紙本菜單；品項與糖量參考得正公開的總糖量標示，配料的糖一起算進整杯。</p>
-    </div>
-    <div class="legend" aria-label="糖量等級">
-      <span><i style="background:var(--A);color:#2a1c13">A</i>12 克以下</span>
-      <span><i style="background:var(--B);color:#2a1c13">B</i>13～25 克</span>
-      <span><i style="background:var(--C);color:#2a1c13">C</i>26～50 克</span>
-      <span><i style="background:var(--D);color:#fff">D</i>51 克以上</span>
-    </div>
-  </div>
-</header>
+<div class="app" id="app"></div>
 
 <style>
-.stage{max-width:1240px;margin:auto;padding:28px max(2vw,16px) 40px;display:grid;grid-template-columns:250px 410px minmax(0,1fr);gap:28px;align-items:start}
-.flow{position:sticky;top:16px;display:grid;gap:6px}
-.flow h2,.notes h2{font-size:20px;margin:0 0 6px}
-.flow button{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;text-align:left;background:transparent;border:1px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px}
-.flow button:hover{background:var(--pane)}
-.flow button[aria-current=true]{background:var(--pane);border-color:var(--rule)}
-.flow b{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--brown);color:#f5efe6;display:grid;place-items:center;font-size:13px}
-.flow button[aria-current=true] b{background:var(--or)}
-.flow strong{font-size:16px}
-.flow small{color:var(--mut);font-size:13px;line-height:1.4}
-.flow .reset{display:block;margin-top:8px;color:var(--mut);font-size:14px;text-decoration:underline;border:0;padding:8px 12px}
-.notes{position:sticky;top:16px;background:var(--pane);border:1px solid var(--rule);border-radius:18px;padding:20px 22px}
-.notes ul{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:15px}
-.notes .eg{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--mut)}
-.phone{width:410px;height:840px;border-radius:52px;background:#16100c;padding:10px;box-shadow:0 2px 0 #000,0 30px 60px -30px rgba(40,25,15,.55)}
-@media (max-width:1100px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.flow{position:static;display:flex;flex-wrap:wrap;justify-content:center;max-width:720px}.flow h2{width:100%;text-align:center}.flow button{grid-template-columns:24px auto;padding:6px 12px;border-color:var(--rule)}.flow b{width:24px;height:24px;grid-row:auto}.flow small{display:none}.notes{position:static;max-width:620px;width:100%}}
-.notes ol{margin:6px 0 10px;padding-left:1.3em;display:grid;gap:4px;color:var(--ink);font-size:14px}
-@media (max-width:600px){.stage{padding:0 0 24px;gap:16px}.phone{order:-1}.flow{padding:0 12px}.flow .reset{width:100%;text-align:center}.phone{width:100%;height:auto;border-radius:0;padding:0;background:none;box-shadow:none}.notes{margin:0 16px;width:auto}}
-</style>
-<main class="stage">
-  <nav class="flow" id="flow" aria-label="流程畫面">
-    <h2>消費者會看到的畫面</h2>
-  </nav>
-  <div class="phone"><div class="app" id="app"></div></div>
-  <aside class="notes" id="notes" aria-live="polite"></aside>
-</main>
-
-<style>
-.app{--paper:#f5f3f0;--ink:#2a1c13;--mut:#7b7068;--line:#e3ddd6;--card:#fff;color-scheme:light;background:var(--paper);color:var(--ink);height:100%;border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.app{--paper:#f5f3f0;--ink:#2a1c13;--mut:#7b7068;--line:#e3ddd6;--card:#fff;color-scheme:light;background:var(--paper);color:var(--ink);height:100%;width:min(100%,460px);margin:0 auto;border-radius:0;overflow:hidden;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);display:flex;flex-direction:column;position:relative}
 .sb{flex:none;height:40px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-size:14px;font-weight:700}
 .sb svg{height:12px}
 .hd{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 10px;border-bottom:1px solid var(--line)}
@@ -104,7 +55,10 @@ button,input,select{font:inherit;color:inherit}
 .g i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.45)}
 .gD i{background:rgba(255,255,255,.22)}
 .nw{white-space:nowrap}
-@media (max-width:600px){.app{border-radius:0;height:min(100svh,900px);min-height:600px}.sb{display:none}.hd{padding-top:10px}}
+.sb{display:none}
+.hd{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.ft{padding-bottom:max(22px,calc(12px + env(safe-area-inset-bottom,0px)))}
+@media (min-width:600px){.app{box-shadow:0 0 0 1px #d9d1c7,0 24px 60px -24px rgba(40,25,15,.4)}}
 </style>
 
 <style>
@@ -220,57 +174,7 @@ button,input,select{font:inherit;color:inherit}
 .tbl th{background:var(--brown);color:#f5efe6;font-weight:500;padding:8px;text-align:left}
 .tbl td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;background:#fff}
 </style>
-<script>/* screens are drawn by the script at the end of the page */</script>
 
-<style>
-.ref{max-width:1240px;margin:auto}
-.ref h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px}
-.ref .sub{color:var(--mut);margin:0 0 16px;max-width:70ch}
-.mt{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;background:var(--pane)}
-.mt th,.mt td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:center;white-space:nowrap}
-.mt th{font-weight:500;color:var(--mut);font-size:13px}
-.mt td.n{text-align:left;font-family:"LXGW WenKai TC",serif;font-size:16px;font-weight:700}
-.mt td.p{font-variant-numeric:tabular-nums;color:var(--mut)}
-.mt tr.zr td{background:var(--brown);color:#f5efe6;text-align:left;font-family:"LXGW WenKai TC",serif;font-size:18px;font-weight:700;padding:8px 12px}
-.mt .c{display:inline-block;min-width:62px;border-radius:999px;padding:2px 8px;font-weight:700;font-variant-numeric:tabular-nums;color:#2a1c13}
-.mt .c.d{outline:2px dashed var(--or);outline-offset:1px}
-.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);margin:12px 0 0}
-.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 40px;font-size:15px}
-.src h3{font-size:20px;margin:0 0 8px}
-.src ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
-.src a{color:inherit}
-</style>
-<section class="band ref" aria-labelledby="t-ref">
-  <h2 id="t-ref">全品項糖量對照表</h2>
-  <p class="sub" id="refsub">每格是整杯總糖量，已含鮮奶、奶精、果汁本身的糖；不含配料（配料另加，見下方）。</p>
-  <div class="scroll"><table class="mt" id="mt"></table></div>
-  <p class="key"><span>配料（每份 +$10，最多 2 份）：珍珠 M 10.3／L 13.1 g，黃金珍珠 M 9.8／L 12.5 g，焙烏龍茶凍 M 14.3／L 18.4 g</span><span>橘色虛線框：和紙本菜單上的色點等級不同（一分糖紙本沒有，不比較）</span></p>
-</section>
-
-<section class="band ref" aria-labelledby="t-src" style="padding-top:0">
-  <div class="src">
-    <div>
-      <h3 id="t-src">糖量怎麼算</h3>
-      <ul>
-        <li>整杯總糖量 ＝ 糖漿 × 甜度 ＋ 不能調整的糖（鮮奶、奶精、果汁）＋ 配料。</li>
-        <li>全糖時的總量對齊得正標示的「全糖、去冰」最高值：原茶 M 43.5／L 57.5 g、檸檬春烏龍 49／58 g、香橙春烏龍 78／85 g、奶茶 47.5／62.7 g、烏龍鮮奶 55／72.6 g。</li>
-        <li>鮮奶乳糖（11.5／15.1 g）與奶精（4／5.2 g）是用得正「鮮奶、奶茶」減去「原茶」的標示差值推算。</li>
-        <li>果汁的糖是估算：柳橙汁約 8.5 g／100 mL，以 150／200 mL 計得 13／17 g；檸檬汁以 1／1.5 g 計。</li>
-        <li>甜度有無、一分、三、五、七、全六級；一分糖是線上版新增，紙本菜單只有五級（得正門市實際是無、一分、三分、五分、正常）。等級以四捨五入到整數克判定。</li>
-      </ul>
-    </div>
-    <div>
-      <h3>品項對照與資料來源</h3>
-      <ul>
-        <li>得正沒有的品項，用最接近的同類標示：檸檬紅茶比照檸檬春烏龍、香橙綠茶比照香橙春烏龍、奶綠與春／輕烏龍奶茶比照奶茶、鮮奶茶系列比照烏龍鮮奶。</li>
-        <li>價格依紙本菜單；焙烏龍奶茶紙本未標價，暫列 45／55 元。</li>
-        <li>各品項與配料總糖量：<a href="https://dailydietitian.com.tw/%E5%BE%97%E6%AD%A3%E8%8F%9C%E5%96%AE-%E7%86%B1%E9%87%8F-%E7%B3%96%E9%87%8F-%E5%92%96%E5%95%A1%E5%9B%A0-%E5%83%B9%E7%9B%AE%E8%A1%A8/">2026 得正菜單熱量、糖量表（每日營養師）</a>；<a href="https://www.storm.mg/lifestyle/4828015">得正熱量圖鑑（風傳媒，轉載營養師高敏敏）</a>。</li>
-        <li>配料每份 +10 元、最多兩份：<a href="https://www.dcard.tw/f/food/p/244243648">得正店員全品項攻略（Dcard）</a>。</li>
-        <li>這是課程原型：付款不會真的扣款。</li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <script>
 {
@@ -302,7 +206,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fresh=(id,o={})=>({id,size:0,sugar:2,ice:1,tops:{pearl:0,gold:0,jelly:0},qty:1,...o});
 const n1=x=>String(r1(x));
 let ordNo=0;try{ordNo=+localStorage.getItem('kanpaOrderNo')||0}catch(e){}
-const S={scr:'home',cart:[],cur:null,edit:-1,date:null,time:null,pay:'cash',inv:'phone',name:'林同學',tel:'0912-345-678',err:{},last:null,step:0,menuTop:0,zlock:null,zt:0};
+const S={scr:'home',cart:[],cur:null,edit:-1,date:null,time:null,pay:'cash',inv:'phone',name:'',tel:'',err:{},last:null,step:0,menuTop:0,zlock:null,zt:0};
 const app=document.getElementById('app');
 const ic={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.2 12H7.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
@@ -336,7 +240,7 @@ const cups=()=>{const xs=[22,58,94,130];return ['A','B','C','D'].map((g,i)=>{con
 function vHome(){return{t:'甘八茶',body:`<div class="hero"><div><h3>甘八茶</h3><p>上班上學好累？來杯甘八茶幫你甘八爹吧！</p></div><svg viewBox="0 0 150 96" aria-hidden="true">${cups()}</svg></div>
 <div class="pad"><div class="card store"><h3>取餐門市</h3><div class="row"><span>${STORE}・門市自取</span><span class="lab nw" style="margin:0">10:00–21:30</span></div>${pick('')}</div>
 <div class="card"><h3>每一杯都標示糖量</h3><p class="lab">選甜度、加配料時，會直接看到這一杯的總糖量和等級。</p><div class="gl">${Object.entries(GR).map(([g,o])=>`<div><span class="g g${g}" style="background:${o.bg};color:${o.fg}"><i>${g}</i>${o.r}</span><span>${o.m}</span></div>`).join('')}</div>
-<button class="link" data-act="go" data-to="info">糖量怎麼算？</button></div></div>`,ft:`<button class="cta" data-act="go" data-to="menu"><span>開始點餐</span><span>→</span></button>`}}
+<button class="link" data-act="go" data-to="info">糖量怎麼算？</button></div><p class="hint" style="text-align:center;margin:0 0 8px">這是課程測試版，不會真的送出訂單或付款。</p></div>`,ft:`<button class="cta" data-act="go" data-to="menu"><span>開始點餐</span><span>→</span></button>`}}
 
 function vMenu(){const rg=(it,z)=>{const a=sugar(fresh(it.id,{size:z,sugar:0})).tot,b=sugar(fresh(it.id,{size:z,sugar:LV.length-1})).tot;return `${n1(a)}–${n1(b)} g`};const fl=b=>`M ${n1(b.fx[0])}／L ${f(b.fx[1])}`;
 return{t:'菜單',back:'home',body:`<div class="tabs">${ZONES.map((o,i)=>`<button data-act="zone" data-z="${o.id}" class="${i?'':'on'}">${o.n}</button>`).join('')}</div>
@@ -367,16 +271,16 @@ return{t:'購物車',back:'menu',body:`<div class="pad">${S.cart.map((c,i)=>{con
 
 function vCheckout(){const tot=S.cart.reduce((a,c)=>a+unit(c)*c.qty,0),e=S.err;return{t:'確認訂單',back:'cart',body:`<div class="pad">
 <div class="card"><h3>取餐</h3><p style="margin:0 0 10px">門市自取・${STORE}</p>${pick('2')}</div>
-<div class="card"><h3>訂購人</h3><div class="fld"><label for="nm">姓名</label><input id="nm" data-in="name" value="${esc(S.name)}" autocomplete="name" aria-invalid="${!!e.name}">${e.name?`<p class="err">${e.name}</p>`:''}</div>
-<div class="fld"><label for="tel">手機（取餐通知用）</label><input id="tel" data-in="tel" value="${esc(S.tel)}" inputmode="tel" autocomplete="tel" aria-invalid="${!!e.tel}">${e.tel?`<p class="err">${e.tel}</p>`:''}</div><p class="hint">預先填入的是示範資料。</p></div>
-<div class="card"><h3>付款方式</h3><div class="opts">${[['cash','到店付款'],['line','LINE Pay'],['card','信用卡']].map(([k,n])=>`<button class="opt ${S.pay===k?'on':''}" data-act="pay" data-v="${k}" aria-pressed="${S.pay===k}"><span class="rd"></span><span class="nm">${n}</span></button>`).join('')}</div><p class="hint">原型不會實際付款。</p>
+<div class="card"><h3>訂購人</h3><div class="fld"><label for="nm">姓名</label><input id="nm" data-in="name" value="${esc(S.name)}" autocomplete="name" placeholder="例：林同學" aria-invalid="${!!e.name}">${e.name?`<p class="err">${e.name}</p>`:''}</div>
+<div class="fld"><label for="tel">手機（取餐通知用）</label><input id="tel" data-in="tel" value="${esc(S.tel)}" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678" aria-invalid="${!!e.tel}">${e.tel?`<p class="err">${e.tel}</p>`:''}</div><p class="hint">測試版不會儲存或送出資料，可以填假的。</p></div>
+<div class="card"><h3>付款方式</h3><div class="opts">${[['cash','到店付款'],['line','LINE Pay'],['card','信用卡']].map(([k,n])=>`<button class="opt ${S.pay===k?'on':''}" data-act="pay" data-v="${k}" aria-pressed="${S.pay===k}"><span class="rd"></span><span class="nm">${n}</span></button>`).join('')}</div><p class="hint">測試版不會實際付款。</p>
 <div class="fld" style="margin-top:10px"><label for="inv">電子發票</label><select id="inv" data-in="inv"><option value="phone" ${S.inv==='phone'?'selected':''}>手機條碼載具</option><option value="paper" ${S.inv==='paper'?'selected':''}>紙本證明聯</option><option value="vat" ${S.inv==='vat'?'selected':''}>需要統編</option></select></div></div>
 <div class="card"><h3>訂單明細</h3>${S.cart.map(c=>{const s=sugar(c);return `<div class="li">${chip(s.tot)}<span><b>${item(c.id).n}</b> ×${c.qty}<small>${spec(c)}</small></span><span class="nw">$${unit(c)*c.qty}</span></div>`}).join('')}
 <div class="row tot" style="font-size:20px;font-weight:700;padding-top:10px"><span>合計</span><span>$${tot}</span></div></div></div>`,ft:`<button class="cta" data-act="place"><span>確認下單</span><span>$${tot}</span></button>`}}
 
 function vDone(){const o=S.last,PAY={cash:'到店付款',line:'LINE Pay',card:'信用卡'};
 return{t:'訂單完成',body:`<div class="ok"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#3b2a20"/><path d="M16 29l8 8 16-17" fill="none" stroke="#f5efe6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>訂單已送出</h3><p class="lab" style="margin:10px 0 0">取餐號碼</p><div class="no">${o.no}</div><p class="lab">${o.when}・${STORE}</p></div>
-<div class="pad"><div class="card"><div class="steps">${['已接單','製作中','可取餐'].map((x,i)=>`<div class="${i<S.step?'on':i===S.step?'now':''}">${x}</div>`).join('')}</div><p class="hint" style="text-align:center">${['店家確認訂單中','飲料製作中','請到櫃檯報號碼取餐'][Math.min(S.step,2)]}（示範：狀態會自動前進）</p></div>
+<div class="pad"><div class="card"><div class="steps">${['已接單','製作中','可取餐'].map((x,i)=>`<div class="${i<S.step?'on':i===S.step?'now':''}">${x}</div>`).join('')}</div><p class="hint" style="text-align:center">${['店家確認訂單中','飲料製作中','請到櫃檯報號碼取餐'][Math.min(S.step,2)]}（測試版：狀態會自動前進）</p></div>
 <div class="card"><h3>訂單明細</h3>${o.items.map(c=>`<div class="li nc"><span><b>${item(c.id).n}</b> ×${c.qty}<small>${spec(c)}</small></span><span class="nw">$${unit(c)*c.qty}</span></div>`).join('')}
 <div class="row" style="padding-top:10px"><span>付款方式</span><span>${PAY[o.pay]}</span></div><div class="row" style="font-size:20px;font-weight:700;padding-top:4px"><span>合計</span><span>$${o.tot}</span></div></div></div>`,
 ft:`<button class="cta" data-act="go" data-to="menu"><span>再點一單</span><span>→</span></button>`}}
@@ -399,8 +303,7 @@ function render(keep){const sc=app.querySelector('.scr'),top=keep&&sc?sc.scrollT
 <div class="scr">${v.body}</div>${v.ft?`<div class="ft">${v.ft}</div>`:''}`;
  const ns=app.querySelector('.scr');ns.style.scrollBehavior='auto';ns.scrollTop=(S.scr==='menu'&&!keep&&S.menuTop)?S.menuTop:top;ns.style.scrollBehavior='';
  if(S.scr==='menu'){syncTabs();ns.addEventListener('scroll',()=>{if(S.scr!=='menu'||!ns.isConnected)return;S.menuTop=ns.scrollTop;if(S.zlock){clearTimeout(S.zt);S.zt=setTimeout(()=>{S.zlock=null},200);return}syncTabs()},{passive:true})}
- document.querySelectorAll('#flow button[data-to]').forEach(b=>b.setAttribute('aria-current',b.dataset.to===S.scr));
- document.getElementById('notes').innerHTML=`<h2>${FLOW.find(x=>x[0]===S.scr)[1]}：設計重點</h2><ul>${NOTES[S.scr].map(x=>`<li>${x}</li>`).join('')}</ul><div class="eg"><b>試用任務（可以給受測者）</b><ol><li>點一杯你平常會喝的飲料，甜度和配料照平常習慣。</li><li>看那杯是幾級，試著把它調到 B 級以內。</li><li>完成下單，記下取餐號碼。</li></ol>訂購人是示範資料；糖量依得正公開標示換算。</div>`}
+}
 function go(to,fromNav){if(to!=='info')S.prev=null;else if(S.scr!=='info')S.prev=S.scr;
  if(to==='item'&&!S.cur){S.cur=fresh('chunx',{size:1,sugar:3,tops:{pearl:0,gold:1,jelly:0}});S.edit=-1}
  if(fromNav&&['cart','checkout'].includes(to))seed();
@@ -430,16 +333,8 @@ app.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b|
 app.addEventListener('input',ev=>{const k=ev.target.dataset.in;if(k)S[k]=ev.target.value});
 app.addEventListener('change',ev=>{const k=ev.target.dataset.in;if(k){S[k]=ev.target.value;if(k==='date'){fixPick();render(true)}}});
 
-const flow=document.getElementById('flow');
-flow.insertAdjacentHTML('beforeend',FLOW.map(([k,n,d],i)=>`<button data-to="${k}"><b>${i<6?i+1:'＋'}</b><strong>${n}</strong><small>${d}</small></button>`).join('')+'<button class="reset" data-reset>清空購物車，從頭開始</button>');
-flow.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.hasAttribute('data-reset')){S.cart=[];S.cur=null;S.last=null;S.edit=-1;go('home');return}
- const to=b.dataset.to;if(to==='done')S.last=null;go(to,true)});
 
-const mt=document.getElementById('mt');let diff=0;
-mt.innerHTML=`<thead><tr><th style="text-align:left">品項</th><th>價格</th><th>杯型</th>${LV.map(l=>`<th>${l.n}</th>`).join('')}</tr></thead><tbody>${ZONES.map(z=>`<tr class="zr"><td colspan="8">${z.n}</td></tr>`+ITEMS.filter(i=>i.zone===z.id).map(it=>[0,1].map(sz=>`<tr>${sz?'':`<td class="n" rowspan="2">${it.n}</td>`}<td class="p">$${it.price[sz]}</td><td>${'ML'[sz]}</td>${LV.map((_,i)=>{const v=sugar(fresh(it.id,{size:sz,sugar:i})).tot,g=grade(v),pi=PI[i],p=pi==null?g:PAPER[z.id][sz][pi],d=g!==p;if(d)diff++;return `<td><span class="c${d?' d':''}" style="background:${GR[g].bg};color:${GR[g].fg}" ${d?`title="紙本為 ${p}"`:''}>${g} ${f(v).replace(' g','')}</span></td>`}).join('')}</tr>`).join('')).join('')).join('')}</tbody>`;
-document.getElementById('refsub').textContent=`每格是整杯總糖量（克），已含鮮奶、奶精、果汁本身的糖；配料另加。${ITEMS.length} 個品項 × 2 種杯型 × 6 種甜度；和紙本菜單相比，有 ${diff} 格等級不同（一分糖紙本沒有，不比較）。`;
 render();
-setInterval(()=>{const t=app.querySelector('.sb span');if(t)t.textContent=clock()},30000);
 }
 </script>
 </body>
