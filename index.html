@@ -14,7 +14,7 @@
    COLOUR paper #f5f3f0, brown #3b2a20, caramel scale A–D from the menu, orange #e65e00 only for warnings
    TYPE LXGW WenKai TC for names and headings (matches the menu lettering) + Noto Sans TC for text
    LAYOUT tester build: only the app; full height, safe-area padding, no report panels */
-:root{color-scheme:light dark;--bg:light-dark(#ebe5dd,#1c1510);--ink:light-dark(#2a1c13,#f0e8de);--mut:light-dark(#6f6259,#b9ab9e);--pane:light-dark(#f8f5f1,#271e17);--rule:light-dark(#d9d1c7,#3d3027);--A:#f2e7d5;--B:#d1b89a;--C:#a67c52;--D:#7b5e4a;--brown:#3b2a20;--or:#e65e00}
+:root{color-scheme:light dark;--bg:light-dark(#ebe5dd,#1c1510);--ink:light-dark(#2a1c13,#f0e8de);--mut:light-dark(#6f6259,#b9ab9e);--pane:light-dark(#f8f5f1,#271e17);--rule:light-dark(#d9d1c7,#3d3027);--A:#F7EBD3;--B:#EBC07A;--C:#C8833C;--D:#7A3E12;--brown:#3b2a20;--or:#e65e00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -51,7 +51,7 @@ button,input,select{font:inherit;color:inherit}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
 .card h3{margin:0 0 8px;font-size:18px}
 .lab{font-size:13px;color:var(--mut);margin:0 0 6px}
-.g{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px 2px 3px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.g{box-shadow:inset 0 0 0 1px rgba(43,26,14,.12);display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px 2px 3px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .g i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.45)}
 .gD i{background:rgba(255,255,255,.22)}
 .nw{white-space:nowrap}
@@ -104,7 +104,7 @@ button,input,select{font:inherit;color:inherit}
 <style>
 .sp{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:14px 16px 12px}
 .spt{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
-.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 30px/1 "LXGW WenKai TC",serif;transition:background .3s}
+.badge{box-shadow:inset 0 0 0 1px rgba(43,26,14,.12);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 30px/1 "LXGW WenKai TC",serif;transition:background .3s}
 .spt .lab{margin:0}
 .big{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .big small{font-size:15px;font-weight:500;color:var(--mut);margin-left:4px}
@@ -178,7 +178,7 @@ button,input,select{font:inherit;color:inherit}
 
 <script>
 {
-const GR={A:{r:'12 克以下',m:'不到理想目標的一半',bg:'#f2e7d5',fg:'#2a1c13'},B:{r:'13～25 克',m:'在理想目標以內',bg:'#d1b89a',fg:'#2a1c13'},C:{r:'26～50 克',m:'超過理想目標，但還在上限內',bg:'#a67c52',fg:'#2a1c13'},D:{r:'51 克以上',m:'超過每日上限',bg:'#7b5e4a',fg:'#fff'}};
+const GR={A:{r:'12 克以下',m:'不到理想目標的一半',bg:'#F7EBD3',fg:'#2B1A0E'},B:{r:'13～25 克',m:'在理想目標以內',bg:'#EBC07A',fg:'#2B1A0E'},C:{r:'26～50 克',m:'超過理想目標，但還在上限內',bg:'#C8833C',fg:'#2B1A0E'},D:{r:'51 克以上',m:'超過每日上限',bg:'#7A3E12',fg:'#fff'}};
 const BASE={tea:{fx:[0,0],sy:[43.5,57.5],src:''},lemon:{fx:[1,1.5],sy:[48,56.5],src:'檸檬汁'},orange:{fx:[13,17],sy:[65,68],src:'柳橙汁'},cream:{fx:[4,5.2],sy:[43.5,57.5],src:'奶精'},fresh:{fx:[11.5,15.1],sy:[43.5,57.5],src:'鮮奶乳糖'}};
 const ZONES=[{id:'tea',n:'原茶區'},{id:'fruit',n:'水果茶區'},{id:'milk',n:'奶茶區'},{id:'fresh',n:'鮮奶茶區'}];
 const PI=[0,null,1,2,3,4];
@@ -251,7 +251,7 @@ ft:S.cart.length?`<button class="cta" data-act="go" data-to="cart"><span>購物�
 
 function vItem(){const c=S.cur,it=item(c.id),s=sugar(c),G=GR[s.g],n=nudge(c),pos=Math.min(s.tot,100);const parts=[`糖漿 ${f(s.sy)}`];if(s.fx)parts.push(`${s.src} ${f(s.fx)}`);TOPS.forEach(t=>{if(c.tops[t.id])parts.push(`${t.n} ${f(t.g[c.size]*c.tops[t.id])}`)});
 const used=nt(c);return{t:it.n,back:S.edit>=0?'cart':'menu',body:`<div class="sp" aria-live="polite"><div class="spt"><div class="badge" style="background:${G.bg};color:${G.fg}">${s.g}</div><div><p class="lab">這一杯總糖量</p><div class="big">${f(s.tot)}<small>${s.tot>=2.5?`約 ${Math.round(r1(s.tot)/5)} 顆方糖`:'幾乎不含糖'}</small></div><div class="mean">${s.g} 級｜${G.m}</div></div></div>
-<div class="bar" role="img" aria-label="總糖量 ${f(s.tot)}，理想目標 25 克，每日上限 50 克"><span style="flex:0 0 12.5%;background:#f2e7d5"></span><span style="flex:0 0 12.5%;background:#d1b89a"></span><span style="flex:0 0 25%;background:#a67c52"></span><span style="flex:0 0 50%;background:#7b5e4a"></span><i class="mk" style="left:${pos}%"></i><span class="tk" style="left:25%">25 理想目標</span><span class="tk w" style="left:50%">50 每日上限</span></div>
+<div class="bar" role="img" aria-label="總糖量 ${f(s.tot)}，理想目標 25 克，每日上限 50 克"><span style="flex:0 0 12.5%;background:#F7EBD3"></span><span style="flex:0 0 12.5%;background:#EBC07A"></span><span style="flex:0 0 25%;background:#C8833C"></span><span style="flex:0 0 50%;background:#7A3E12"></span><i class="mk" style="left:${pos}%"></i><span class="tk" style="left:25%">25 理想目標</span><span class="tk w" style="left:50%">50 每日上限</span></div>
 <p class="brk">${parts.join(' ＋ ')}${s.tot>=50?`<br>這一杯佔每日上限 50 克的 ${Math.round(s.tot/50*100)}%`:''}</p></div>
 ${n?`<div class="nudge"><span>${n.txt}</span><button data-act="nudge">${n.btn}</button></div>`:''}
 <div class="grp"><h4>容量</h4><div class="opts two">${SZ.map((z,i)=>`<button class="opt ${c.size===i?'on':''}" data-act="set" data-k="size" data-v="${i}" aria-pressed="${c.size===i}"><span class="rd"></span><span class="nm">${z}</span><b>$${it.price[i]}</b></button>`).join('')}</div></div>
@@ -287,7 +287,7 @@ ft:`<button class="cta" data-act="go" data-to="menu"><span>再點一單</span><s
 
 function vInfo(){return{t:'糖量說明',back:S.prev||'home',body:`<div class="pad"><h3 class="wk" style="font-size:26px;margin:4px 0 8px">糖量色階說明</h3><p style="margin:0 0 14px">甜度選項旁的數字是<b>整杯總糖量</b>，已含鮮奶、奶精、果汁本身的糖和配料，所以點「無糖」不一定是 0 克。</p>
 <table class="tbl"><tr><th>等級</th><th>糖量</th><th>標準</th></tr>${Object.entries(GR).map(([g,o])=>`<tr><td><span class="g g${g}" style="background:${o.bg};color:${o.fg}"><i>${g}</i></span></td><td class="nw">${o.r}</td><td>${o.m}</td></tr>`).join('')}</table>
-<div class="bar" style="margin:26px 0 30px"><span style="flex:0 0 12.5%;background:#f2e7d5"></span><span style="flex:0 0 12.5%;background:#d1b89a"></span><span style="flex:0 0 25%;background:#a67c52"></span><span style="flex:0 0 50%;background:#7b5e4a"></span><span class="tk" style="left:25%">25 理想目標</span><span class="tk w" style="left:50%">50 每日上限</span></div>
+<div class="bar" style="margin:26px 0 30px"><span style="flex:0 0 12.5%;background:#F7EBD3"></span><span style="flex:0 0 12.5%;background:#EBC07A"></span><span style="flex:0 0 25%;background:#C8833C"></span><span style="flex:0 0 50%;background:#7A3E12"></span><span class="tk" style="left:25%">25 理想目標</span><span class="tk w" style="left:50%">50 每日上限</span></div>
 <p class="hint">WHO 建議每日攝取理想糖量不超過 25 克｜每日上限 50 克</p>
 <div class="card" style="margin-top:16px"><h3>整杯糖量怎麼算</h3><p style="margin:0">糖漿 × 甜度 ＋ 鮮奶／奶精／果汁 ＋ 配料</p><p class="hint">全糖數字依得正公開的總糖量標示（全糖、去冰最高值）。冰塊多寡不改變糖量。</p></div></div>`}}
 
