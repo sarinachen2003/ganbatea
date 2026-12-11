@@ -433,7 +433,7 @@ flow.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)ret
  const to=b.dataset.to;if(to==='done')S.last=null;go(to,true)});
 
 const mt=document.getElementById('mt');
-mt.innerHTML=`<thead><tr><th style="text-align:left">品項</th><th>價格</th><th>杯型</th>${LV.map(l=>`<th>${l.n}</th>`).join('')}</tr></thead><tbody>${ZONES.map(z=>`<tr class="zr"><td colspan="8">${z.n}</td></tr>`+ITEMS.filter(i=>i.zone===z.id).map(it=>[0,1].map(sz=>`<tr>${sz?'':`<td class="n" rowspan="2">${it.n}</td>`}<td class="p">$${it.price[sz]}</td><td>${'ML'[sz]}</td>${LV.map((_,i)=>{const v=sugar(fresh(it.id,{size:sz,sugar:i})).tot,g=grade(v);return `<td><span class="c" style="background:${GR[g].bg};color:${GR[g].fg}">${g} ${f(v).replace(' g','')}</span></td>`}).join('')}</tr>`).join('')).join('')).join('')}</tbody>`;
+mt.innerHTML=`<thead><tr><th style="text-align:left">品項</th><th>價格</th><th>杯型</th>${LV.map(l=>`<th>${l.n}</th>`).join('')}</tr></thead><tbody>${ZONES.map(z=>`<tr class="zr"><td colspan="${3+LV.length}">${z.n}</td></tr>`+ITEMS.filter(i=>i.zone===z.id).map(it=>[0,1].map(sz=>`<tr>${sz?'':`<td class="n" rowspan="2">${it.n}</td>`}<td class="p">$${it.price[sz]}</td><td>${'ML'[sz]}</td>${LV.map((_,i)=>{const v=sugar(fresh(it.id,{size:sz,sugar:i})).tot,g=grade(v);return `<td><span class="c" style="background:${GR[g].bg};color:${GR[g].fg}">${g} ${f(v).replace(' g','')}</span></td>`}).join('')}</tr>`).join('')).join('')).join('')}</tbody>`;
 document.getElementById('refsub').textContent=`每格是整杯總糖量（克），已含鮮奶、奶精、果汁本身的糖；配料另加。${ITEMS.length} 個品項 × 2 種杯型 × 6 種甜度。`;
 render();
 setInterval(()=>{const t=app.querySelector('.sb span');if(t)t.textContent=clock()},30000);
