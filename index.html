@@ -179,14 +179,12 @@ button,input,select{font:inherit;color:inherit}
 <script>
 {
 const GR={A:{r:'12 克以下',m:'不到理想目標的一半',bg:'#F7EBD3',fg:'#2B1A0E'},B:{r:'13～25 克',m:'在理想目標以內',bg:'#EBC07A',fg:'#2B1A0E'},C:{r:'26～50 克',m:'超過理想目標，但還在上限內',bg:'#C8833C',fg:'#2B1A0E'},D:{r:'51 克以上',m:'超過每日上限',bg:'#7A3E12',fg:'#fff'}};
-const BASE={tea:{fx:[0,0],sy:[43.5,57.5],src:''},lemon:{fx:[1,1.5],sy:[48,56.5],src:'檸檬汁'},orange:{fx:[13,17],sy:[65,68],src:'柳橙汁'},cream:{fx:[4,5.2],sy:[43.5,57.5],src:'奶精'},fresh:{fx:[11.5,15.1],sy:[43.5,57.5],src:'鮮奶乳糖'}};
+const BASE={tea:{fx:[0,0],sy:[43.5,57.5],src:''},lemon:{fx:[1,1.5],sy:[48,56.5],src:'檸檬汁'},cream:{fx:[4,5.2],sy:[43.5,57.5],src:'奶精'},fresh:{fx:[11.5,15.1],sy:[43.5,57.5],src:'鮮奶乳糖'}};
 const ZONES=[{id:'tea',n:'原茶區'},{id:'fruit',n:'水果茶區'},{id:'milk',n:'奶茶區'},{id:'fresh',n:'鮮奶茶區'}];
-const PI=[0,null,1,2,3,4];
-const PAPER={tea:['ABBCC','ABCCD'],fruit:['ABBCC','ABCCD'],milk:['ABBCC','ABCCD'],fresh:['BBCCD','BBCDD']};
 const mk=(z,b,p,list)=>list.map(([id,n])=>({id,n,zone:z,base:b,price:p}));
 const ITEMS=[...mk('tea','tea',[35,45],[['hong','紅茶'],['lv','綠茶'],['chun','春烏龍'],['qing','輕烏龍'],['bei','焙烏龍']]),
- {id:'lemhong',n:'檸檬紅茶',zone:'fruit',base:'lemon',price:[45,55]},{id:'orlv',n:'香橙綠茶',zone:'fruit',base:'orange',price:[45,55]},
- {id:'lemchun',n:'檸檬春烏龍',zone:'fruit',base:'lemon',price:[45,55]},{id:'orchun',n:'香橙春烏龍',zone:'fruit',base:'orange',price:[45,55]},
+ {id:'lemhong',n:'檸檬紅茶',zone:'fruit',base:'lemon',price:[45,55]},{id:'orlv',n:'香橙綠茶',zone:'fruit',base:'lemon',price:[45,55]},
+ {id:'lemchun',n:'檸檬春烏龍',zone:'fruit',base:'lemon',price:[45,55]},{id:'orchun',n:'香橙春烏龍',zone:'fruit',base:'lemon',price:[45,55]},
  ...mk('milk','cream',[45,55],[['nai','奶茶'],['nailv','奶綠'],['chunnai','春烏龍奶茶'],['qingnai','輕烏龍奶茶'],['beinai','焙烏龍奶茶']]),
  ...mk('fresh','fresh',[65,75],[['xian','鮮奶茶'],['xianlv','鮮奶綠'],['chunx','春烏龍鮮奶茶'],['qingx','輕烏龍鮮奶茶'],['beix','焙烏龍鮮奶茶']])];
 const LV=[{n:'無糖',s:'無',v:0},{n:'一分糖',s:'一',v:.1},{n:'三分糖',s:'三',v:.3},{n:'五分糖',s:'五',v:.5},{n:'七分糖',s:'七',v:.7},{n:'全糖',s:'全',v:1}];
@@ -244,7 +242,7 @@ function vHome(){return{t:'甘八茶',body:`<div class="hero"><div><h3>甘八茶
 
 function vMenu(){const rg=(it,z)=>{const a=sugar(fresh(it.id,{size:z,sugar:0})).tot,b=sugar(fresh(it.id,{size:z,sugar:LV.length-1})).tot;return `${n1(a)}–${n1(b)} g`};const fl=b=>`M ${n1(b.fx[0])}／L ${f(b.fx[1])}`;
 return{t:'菜單',back:'home',body:`<div class="tabs">${ZONES.map((o,i)=>`<button data-act="zone" data-z="${o.id}" class="${i?'':'on'}">${o.n}</button>`).join('')}</div>
-${ZONES.map(o=>{const its=ITEMS.filter(i=>i.zone===o.id),b=BASE[its[0].base];const note=o.id==='milk'?`無糖也含奶精的糖：${fl(b)}`:o.id==='fresh'?`無糖也含鮮奶乳糖：${fl(b)}`:o.id==='fruit'?`無糖也含果汁的糖：檸檬 ${fl(BASE.lemon)}、香橙 ${fl(BASE.orange)}`:'';
+${ZONES.map(o=>{const its=ITEMS.filter(i=>i.zone===o.id),b=BASE[its[0].base];const note=o.id==='milk'?`無糖也含奶精的糖：${fl(b)}`:o.id==='fresh'?`無糖也含鮮奶乳糖：${fl(b)}`:o.id==='fruit'?`無糖也含果汁的糖：${fl(BASE.lemon)}`:'';
 return `<section class="zone" id="z-${o.id}"><div class="zh"><h3>${o.n}</h3></div>${note?`<p class="zn">${note}</p>`:''}
 ${its.map(it=>`<button class="it" data-act="open" data-id="${it.id}"><span><b>${it.n}</b><small class="pr nw">M $${it.price[0]}・L $${it.price[1]}</small><small>糖量 M ${rg(it,0)}・L ${rg(it,1)}</small></span><span class="chev">${ic.back}</span></button>`).join('')}</section>`}).join('')}`,
 ft:S.cart.length?`<button class="cta" data-act="go" data-to="cart"><span>購物車 ${S.cart.reduce((a,c)=>a+c.qty,0)} 杯</span><span>$${S.cart.reduce((a,c)=>a+unit(c)*c.qty,0)} →</span></button>`:''}}
